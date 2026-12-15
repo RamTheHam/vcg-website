@@ -43,3 +43,12 @@ Docker is unavailable locally. Production is on Railway, not GitHub Pages: after
 
 From this repository: `python -m http.server 4178 --bind 127.0.0.1`.
 Open http://127.0.0.1:4178 in Chrome.
+
+## Branch `variant/ai-from-the-top`: spring and summer (December 2026)
+
+Two new scenes complete the day and the year: spring morning (thaw, birch wood, open stream) behind "The diagnosis", and summer midday (one tall cloud over an archipelago bay) behind "On the board". Order on this branch: morning hero, figures, spring, paper, summer, paper (plan), autumn, About, night. Winter blue hour is kept in the repository but not used on this branch.
+
+- Stills: GPT Image 2 through ElevenLabs (free-plan credits, no money spent), 1152×2048, with the autumn and winter masters attached as style references. Masters in `films/masters/spring.png` and `films/masters/summer.png`. ElevenLabs flow `7KPqRVoXeOk0S3vRGB9c`, generations `3eTrYAKUiIIdQxhBTtX7` (spring) and `HzH7hGViX6wI8ZKXyPxf` (summer).
+- Motion: no video model. `scripts/animate-still-films.py` moves only the water (travelling ripples, smaller towards the horizon) and, in summer, the cloud (a 3.5 px sideways drift and a soft billow). Trees, rocks, shore and horizon are masked out and stay still; measured frame difference there is codec noise only. Spring adds a 3.5% brightness breath in the morning haze. Every movement is periodic over the 32-second file, so the loop has no seam and needs no reverse pass. Played at 0.5x on the page: a 64-second cycle.
+- Daylight scenes use a new `film-band--daylight` modifier: paper veil and dark ink, so midday does not read as dusk.
+- Delivery encode: same settings as `encode-ambient-films.py` (720×1280, H.264 CRF 27 and VP9 CRF 36, no audio), without the speed change or reverse pass.
