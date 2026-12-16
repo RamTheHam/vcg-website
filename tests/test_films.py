@@ -33,7 +33,7 @@ class FilmDeliveryTests(unittest.TestCase):
         self.assertEqual(sections['board']['films'], ['films/summer.jpg'])
         self.assertEqual(sections['method']['films'], ['films/autumn.jpg'])
         self.assertEqual(sections['contact']['films'], ['films/night.jpg'])
-        for paper in ('executives', 'plan-example'):
+        for paper in ('executives', 'gaps'):
             self.assertEqual(sections[paper]['films'], [])
             self.assertIn('section--paper-soft', sections[paper]['class'])
 
@@ -42,12 +42,12 @@ class FilmDeliveryTests(unittest.TestCase):
         for a, b in zip(films, films[1:]):
             self.assertFalse(a and b, 'two film sections touch: off-white breathing space is missing')
 
-    def test_plan_example_is_off_white_and_still(self):
+    def test_gaps_section_is_off_white_and_still(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('class="section section--paper-soft" id="plan-example"', html)
-        example = html.split('id="plan-example"', 1)[1].split('</section>', 1)[0]
-        self.assertIn('Your AI plan, written down', example)
-        self.assertNotIn('<video', example)
+        self.assertIn('class="section section--paper-soft" id="gaps"', html)
+        gaps = html.split('id="gaps"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('What is not solved yet', gaps)
+        self.assertNotIn('<video', gaps)
 
     def test_no_visible_film_control(self):
         from html.parser import HTMLParser
